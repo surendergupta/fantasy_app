@@ -1,0 +1,25 @@
+name: Frontend CI
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+
+jobs:
+  e2e-test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    # The official Cypress GitHub Action automatically runs npm install, 
+    # caches dependencies, and executes Cypress headlessly.
+    - name: Run Cypress E2E tests
+      uses: cypress-io/github-action@v6
+      with:
+        start: npm start
+        wait-on: 'http://localhost:3000'
+        # If your React app is located in a 'frontend' subdirectory, uncomment the line below:
+        # working-directory: ./frontend
